@@ -1,0 +1,2 @@
+[console_scripts]
+twelve = twelve.cli:main

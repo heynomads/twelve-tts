@@ -5,7 +5,7 @@
     tts = Twelve()
     tts.speak("Hello there.", voice="me.wav").save("hello.wav")
 """
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 
 def __getattr__(name):            # keep `import twelve` light: torch loads only when the engine is used

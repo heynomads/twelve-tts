@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "twelve-tts"
-version = "0.1.0"
+version = "0.1.1"
 description = "Self-hosted long-form text-to-speech in any voice: open weights, every take checked and redrawn when it fails."
 readme = "README.md"
 requires-python = ">=3.10"
