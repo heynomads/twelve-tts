@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "twelve-tts"
+version = "0.1.0"
+description = "Self-hosted long-form text-to-speech in any voice: open weights, every take checked and redrawn when it fails."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Marvin Salimi" }]
+keywords = ["text-to-speech", "tts", "voice-cloning", "long-form", "moss-tts"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+# Pins follow the runtime the MOSS-TTS repository itself pins (torch 2.9.1, transformers 5.0.0).
+dependencies = [
+  "torch>=2.9,<2.10",
+  "torchaudio>=2.9,<2.10",
+  "transformers==5.0.0",
+  "safetensors>=0.6",
+  "huggingface_hub>=0.34",
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "soundfile>=0.12",
+  "pyloudnorm>=0.1.1",
+  "faster-whisper>=1.1",
+  "speechbrain>=1.0",          # likeness to real speakers: every invented or designed voice is checked by default
+]
+
+[project.optional-dependencies]
+serve = ["fastapi>=0.110", "uvicorn>=0.29"]
+screen = ["panns-inference>=0.1.1"]   # the trained music detector (the pause rule always runs)
+dev = ["pytest>=8"]
+
+[project.scripts]
+twelve = "twelve.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/heynomads/twelve-tts"
+
+[tool.setuptools]
+packages = ["twelve"]

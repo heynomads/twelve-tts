@@ -1,0 +1,22 @@
+# Dual-model engine (fine-tune + base) under serve_dual.py. Replace <SERVICE_USER> and <ORIGINAL_ROOT>.
+# The 40-mps.conf drop-in replaces ExecStart with the MPS supervisor (candidate root + this original root).
+[Unit]
+Description=Twelve dual-model MOSS-TTS engine (fine-tune + base with inline references)
+After=docker.service network-online.target
+Requires=docker.service
+Conflicts=twelve-base.service
+StartLimitIntervalSec=1800
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=<SERVICE_USER>
+WorkingDirectory=<ORIGINAL_ROOT>
+ExecStart=/usr/bin/python3 <ORIGINAL_ROOT>/serve_dual.py <ORIGINAL_ROOT>
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=65
+KillSignal=SIGTERM
+
+[Install]
+WantedBy=multi-user.target

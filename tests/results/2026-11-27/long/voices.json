@@ -1,0 +1,67 @@
+{
+ "columns": [
+  "speaker",
+  "file",
+  "duration",
+  "text",
+  "text_no_preprocessing",
+  "text_normalized",
+  "audio"
+ ],
+ "voices": [
+  {
+   "voice": "reader_9017",
+   "speaker": "9017",
+   "seconds": 18.2,
+   "clips": [
+    "audio/9017_clean/11216/celebratedcrimesv1_03_dumas_0031.flac"
+   ],
+   "source": "Hi-Fi TTS (NVIDIA, CC BY 4.0) test.clean"
+  },
+  {
+   "voice": "reader_92",
+   "speaker": "92",
+   "seconds": 20.0,
+   "clips": [
+    "audio/92_clean/10425/secretagent_02_conrad_0339.flac",
+    "audio/92_clean/10425/secretagent_02_conrad_0569.flac",
+    "audio/92_clean/10425/secretagent_02_conrad_0639.flac"
+   ],
+   "source": "Hi-Fi TTS (NVIDIA, CC BY 4.0) test.clean"
+  },
+  {
+   "voice": "reader_11614",
+   "speaker": "11614",
+   "seconds": 17.7,
+   "clips": [
+    "audio/11614_other/10547/thousandnights8_04_anonymous_0371.flac",
+    "audio/11614_other/10547/thousandnights8_05_anonymous_0024.flac",
+    "audio/11614_other/10547/thousandnights8_08_anonymous_0328.flac"
+   ],
+   "source": "Hi-Fi TTS (NVIDIA, CC BY 4.0) test.other"
+  },
+  {
+   "voice": "reader_11697",
+   "speaker": "11697",
+   "seconds": 18.0,
+   "clips": [
+    "audio/11697_other/13093/widowbarnaby_02_trollope_0091.flac",
+    "audio/11697_other/13093/widowbarnaby_02_trollope_0109.flac"
+   ],
+   "source": "Hi-Fi TTS (NVIDIA, CC BY 4.0) test.other"
+  },
+  {
+   "voice": "reader_12787",
+   "speaker": "12787",
+   "seconds": 20.0,
+   "clips": [
+    "audio/12787_other/13404/openingachestnutburr_02_roe_0230.flac",
+    "audio/12787_other/13404/openingachestnutburr_10_roe_0093.flac",
+    "audio/12787_other/13404/openingachestnutburr_19_roe_0166.flac",
+    "audio/12787_other/13404/openingachestnutburr_27_roe_0126.flac",
+    "audio/12787_other/13685/daredevil_02_daviess_0254.flac"
+   ],
+   "source": "Hi-Fi TTS (NVIDIA, CC BY 4.0) test.other"
+  }
+ ]
+}

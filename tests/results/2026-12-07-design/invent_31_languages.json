@@ -1,0 +1,1056 @@
+[
+ {
+  "lang": "Chinese",
+  "k": 1,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 0.9831,
+  "reason": "words ok (0.98)",
+  "seconds": 17.1,
+  "bleed": false,
+  "likeness": 0.258,
+  "rules": [
+   0.93,
+   6
+  ],
+  "wall": 41.6
+ },
+ {
+  "lang": "Chinese",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 16.6,
+  "bleed": false,
+  "likeness": 0.242,
+  "rules": [
+   0.93,
+   6
+  ],
+  "wall": 13.6
+ },
+ {
+  "lang": "Cantonese",
+  "k": 1,
+  "usable": false,
+  "passed": false,
+  "draws": 3,
+  "recall": 0.375,
+  "reason": "skipped: '喺 碼 頭 邊 輕 輕 咁 搖 唔' (recall 0.38)",
+  "seconds": 10.7,
+  "bleed": false,
+  "likeness": 0.376,
+  "rules": [
+   0.65,
+   8
+  ],
+  "wall": 31.5
+ },
+ {
+  "lang": "Cantonese",
+  "k": 2,
+  "usable": false,
+  "passed": false,
+  "draws": 3,
+  "recall": 0.375,
+  "reason": "skipped: '喺 碼 頭 邊 輕 輕 咁 搖 唔' (recall 0.38)",
+  "seconds": 11.0,
+  "bleed": false,
+  "likeness": 0.347,
+  "rules": [
+   0.65,
+   8
+  ],
+  "wall": 29.6
+ },
+ {
+  "lang": "English",
+  "k": 1,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 0.9706,
+  "reason": "words ok (0.97)",
+  "seconds": 12.1,
+  "bleed": false,
+  "likeness": 0.353,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 12.3
+ },
+ {
+  "lang": "English",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 10.9,
+  "bleed": false,
+  "likeness": 0.392,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 8.5
+ },
+ {
+  "lang": "Arabic",
+  "k": 1,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 0.931,
+  "reason": "words ok (0.93)",
+  "seconds": 15.4,
+  "bleed": false,
+  "likeness": 0.361,
+  "rules": [
+   0.85,
+   4
+  ],
+  "wall": 12.8
+ },
+ {
+  "lang": "Arabic",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 0.931,
+  "reason": "words ok (0.93)",
+  "seconds": 15.7,
+  "bleed": false,
+  "likeness": 0.361,
+  "rules": [
+   0.85,
+   4
+  ],
+  "wall": 13.0
+ },
+ {
+  "lang": "Czech",
+  "k": 1,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 0.9643,
+  "reason": "words ok (0.96)",
+  "seconds": 11.6,
+  "bleed": false,
+  "likeness": 0.437,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 9.8
+ },
+ {
+  "lang": "Czech",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 0.9643,
+  "reason": "words ok (0.96)",
+  "seconds": 14.4,
+  "bleed": false,
+  "likeness": 0.365,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 12.0
+ },
+ {
+  "lang": "Danish",
+  "k": 1,
+  "usable": true,
+  "passed": true,
+  "draws": 2,
+  "recall": 0.9688,
+  "reason": "words ok (0.97)",
+  "seconds": 11.5,
+  "bleed": false,
+  "likeness": 0.333,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 18.8
+ },
+ {
+  "lang": "Danish",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 3,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 8.2,
+  "bleed": false,
+  "likeness": 0.375,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 24.5
+ },
+ {
+  "lang": "Dutch",
+  "k": 1,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 0.9697,
+  "reason": "words ok (0.97)",
+  "seconds": 12.2,
+  "bleed": false,
+  "likeness": 0.335,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 10.0
+ },
+ {
+  "lang": "Dutch",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 0.9697,
+  "reason": "words ok (0.97)",
+  "seconds": 10.1,
+  "bleed": false,
+  "likeness": 0.473,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 8.4
+ },
+ {
+  "lang": "Finnish",
+  "k": 1,
+  "usable": true,
+  "passed": true,
+  "draws": 2,
+  "recall": 0.9615,
+  "reason": "words ok (0.96)",
+  "seconds": 13.2,
+  "bleed": false,
+  "likeness": 0.353,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 24.0
+ },
+ {
+  "lang": "Finnish",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 0.9615,
+  "reason": "words ok (0.96)",
+  "seconds": 14.1,
+  "bleed": false,
+  "likeness": 0.314,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 12.6
+ },
+ {
+  "lang": "French",
+  "k": 1,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 14.9,
+  "bleed": false,
+  "likeness": 0.53,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 12.2
+ },
+ {
+  "lang": "French",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 0.9722,
+  "reason": "words ok (0.97)",
+  "seconds": 14.3,
+  "bleed": false,
+  "likeness": 0.448,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 11.7
+ },
+ {
+  "lang": "German",
+  "k": 1,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 13.0,
+  "bleed": false,
+  "likeness": 0.387,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 10.7
+ },
+ {
+  "lang": "German",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 12.4,
+  "bleed": false,
+  "likeness": 0.386,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 10.3
+ },
+ {
+  "lang": "Greek",
+  "k": 1,
+  "usable": false,
+  "passed": false,
+  "draws": 3,
+  "recall": 0.9375,
+  "reason": "word recall 0.94 < 0.95",
+  "seconds": 15.5,
+  "bleed": false,
+  "likeness": 0.294,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 40.4
+ },
+ {
+  "lang": "Greek",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 2,
+  "recall": 0.9688,
+  "reason": "words ok (0.97)",
+  "seconds": 14.7,
+  "bleed": false,
+  "likeness": 0.392,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 24.8
+ },
+ {
+  "lang": "Hebrew",
+  "k": 1,
+  "usable": true,
+  "passed": true,
+  "draws": 2,
+  "recall": 0.9583,
+  "reason": "words ok (0.96)",
+  "seconds": 14.4,
+  "bleed": false,
+  "likeness": 0.305,
+  "rules": [
+   0.85,
+   4
+  ],
+  "wall": 23.0
+ },
+ {
+  "lang": "Hebrew",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 0.9583,
+  "reason": "words ok (0.96)",
+  "seconds": 10.9,
+  "bleed": false,
+  "likeness": 0.225,
+  "rules": [
+   0.85,
+   4
+  ],
+  "wall": 9.4
+ },
+ {
+  "lang": "Hindi",
+  "k": 1,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 0.9643,
+  "reason": "words ok (0.96)",
+  "seconds": 11.0,
+  "bleed": false,
+  "likeness": 0.23,
+  "rules": [
+   0.85,
+   4
+  ],
+  "wall": 10.5
+ },
+ {
+  "lang": "Hindi",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 0.9643,
+  "reason": "words ok (0.96)",
+  "seconds": 11.8,
+  "bleed": false,
+  "likeness": 0.303,
+  "rules": [
+   0.85,
+   4
+  ],
+  "wall": 11.1
+ },
+ {
+  "lang": "Hungarian",
+  "k": 1,
+  "usable": true,
+  "passed": true,
+  "draws": 2,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 16.1,
+  "bleed": false,
+  "likeness": 0.364,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 25.0
+ },
+ {
+  "lang": "Hungarian",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 0.9655,
+  "reason": "words ok (0.97)",
+  "seconds": 14.5,
+  "bleed": false,
+  "likeness": 0.306,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 12.0
+ },
+ {
+  "lang": "Italian",
+  "k": 1,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 15.0,
+  "bleed": false,
+  "likeness": 0.326,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 12.2
+ },
+ {
+  "lang": "Italian",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 21.7,
+  "bleed": false,
+  "likeness": 0.245,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 17.2
+ },
+ {
+  "lang": "Japanese",
+  "k": 1,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 0.9452,
+  "reason": "words ok (0.95)",
+  "seconds": 17.7,
+  "bleed": false,
+  "likeness": 0.329,
+  "rules": [
+   0.93,
+   6
+  ],
+  "wall": 14.5
+ },
+ {
+  "lang": "Japanese",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 0.9452,
+  "reason": "words ok (0.95)",
+  "seconds": 15.8,
+  "bleed": false,
+  "likeness": 0.479,
+  "rules": [
+   0.93,
+   6
+  ],
+  "wall": 13.0
+ },
+ {
+  "lang": "Korean",
+  "k": 1,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 11.1,
+  "bleed": false,
+  "likeness": 0.321,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 9.3
+ },
+ {
+  "lang": "Korean",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 0.96,
+  "reason": "words ok (0.96)",
+  "seconds": 10.6,
+  "bleed": false,
+  "likeness": 0.327,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 9.0
+ },
+ {
+  "lang": "Macedonian",
+  "k": 1,
+  "usable": false,
+  "passed": false,
+  "draws": 3,
+  "recall": 0.6667,
+  "reason": "word recall 0.67 < 0.85",
+  "seconds": 14.8,
+  "bleed": false,
+  "likeness": 0.36,
+  "rules": [
+   0.85,
+   4
+  ],
+  "wall": 37.2
+ },
+ {
+  "lang": "Macedonian",
+  "k": 2,
+  "usable": false,
+  "passed": false,
+  "draws": 3,
+  "recall": 0.5556,
+  "reason": "word recall 0.56 < 0.85",
+  "seconds": 14.9,
+  "bleed": false,
+  "likeness": 0.27,
+  "rules": [
+   0.85,
+   4
+  ],
+  "wall": 37.8
+ },
+ {
+  "lang": "Malay",
+  "k": 1,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 17.6,
+  "bleed": false,
+  "likeness": 0.271,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 14.5
+ },
+ {
+  "lang": "Malay",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 15.0,
+  "bleed": false,
+  "likeness": 0.317,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 12.5
+ },
+ {
+  "lang": "Persian",
+  "k": 1,
+  "usable": false,
+  "passed": false,
+  "draws": 3,
+  "recall": 0.8235,
+  "reason": "word recall 0.82 < 0.85",
+  "seconds": 17.8,
+  "bleed": false,
+  "likeness": 0.345,
+  "rules": [
+   0.85,
+   4
+  ],
+  "wall": 45.0
+ },
+ {
+  "lang": "Persian",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 3,
+  "recall": 0.8824,
+  "reason": "words ok (0.88)",
+  "seconds": 12.8,
+  "bleed": false,
+  "likeness": 0.311,
+  "rules": [
+   0.85,
+   4
+  ],
+  "wall": 44.1
+ },
+ {
+  "lang": "Polish",
+  "k": 1,
+  "usable": false,
+  "passed": true,
+  "draws": 1,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 12.7,
+  "bleed": true,
+  "likeness": 0.277,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 10.6
+ },
+ {
+  "lang": "Polish",
+  "k": 2,
+  "usable": false,
+  "passed": true,
+  "draws": 1,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 14.9,
+  "bleed": true,
+  "likeness": 0.376,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 11.9
+ },
+ {
+  "lang": "Portuguese",
+  "k": 1,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 13.4,
+  "bleed": false,
+  "likeness": 0.358,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 10.9
+ },
+ {
+  "lang": "Portuguese",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 12.2,
+  "bleed": false,
+  "likeness": 0.427,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 10.2
+ },
+ {
+  "lang": "Romanian",
+  "k": 1,
+  "usable": false,
+  "passed": false,
+  "draws": 3,
+  "recall": 0.9375,
+  "reason": "word recall 0.94 < 0.95",
+  "seconds": 11.0,
+  "bleed": false,
+  "likeness": 0.296,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 33.3
+ },
+ {
+  "lang": "Romanian",
+  "k": 2,
+  "usable": false,
+  "passed": false,
+  "draws": 3,
+  "recall": 0.9375,
+  "reason": "word recall 0.94 < 0.95",
+  "seconds": 10.9,
+  "bleed": false,
+  "likeness": 0.346,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 31.0
+ },
+ {
+  "lang": "Russian",
+  "k": 1,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 0.9655,
+  "reason": "words ok (0.97)",
+  "seconds": 13.5,
+  "bleed": false,
+  "likeness": 0.348,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 11.0
+ },
+ {
+  "lang": "Russian",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 12.7,
+  "bleed": false,
+  "likeness": 0.383,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 10.5
+ },
+ {
+  "lang": "Spanish",
+  "k": 1,
+  "usable": false,
+  "passed": true,
+  "draws": 1,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 16.4,
+  "bleed": true,
+  "likeness": 0.396,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 13.2
+ },
+ {
+  "lang": "Spanish",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 18.6,
+  "bleed": false,
+  "likeness": 0.431,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 14.8
+ },
+ {
+  "lang": "Swahili",
+  "k": 1,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 0.6667,
+  "reason": "words ok (0.67)",
+  "seconds": 15.1,
+  "bleed": false,
+  "likeness": 0.361,
+  "rules": [
+   0.65,
+   6
+  ],
+  "wall": 12.5
+ },
+ {
+  "lang": "Swahili",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 0.6667,
+  "reason": "words ok (0.67)",
+  "seconds": 17.3,
+  "bleed": false,
+  "likeness": 0.354,
+  "rules": [
+   0.65,
+   6
+  ],
+  "wall": 15.6
+ },
+ {
+  "lang": "Swedish",
+  "k": 1,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 10.6,
+  "bleed": false,
+  "likeness": 0.244,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 9.0
+ },
+ {
+  "lang": "Swedish",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 11.1,
+  "bleed": false,
+  "likeness": 0.334,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 9.3
+ },
+ {
+  "lang": "Tagalog",
+  "k": 1,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 0.8421,
+  "reason": "words ok (0.84)",
+  "seconds": 16.4,
+  "bleed": false,
+  "likeness": 0.257,
+  "rules": [
+   0.65,
+   6
+  ],
+  "wall": 13.5
+ },
+ {
+  "lang": "Tagalog",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 0.9474,
+  "reason": "words ok (0.95)",
+  "seconds": 11.6,
+  "bleed": false,
+  "likeness": 0.243,
+  "rules": [
+   0.65,
+   6
+  ],
+  "wall": 9.9
+ },
+ {
+  "lang": "Thai",
+  "k": 1,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 0.9811,
+  "reason": "words ok (0.98)",
+  "seconds": 16.1,
+  "bleed": false,
+  "likeness": 0.334,
+  "rules": [
+   0.93,
+   6
+  ],
+  "wall": 13.8
+ },
+ {
+  "lang": "Thai",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 0.9811,
+  "reason": "words ok (0.98)",
+  "seconds": 14.6,
+  "bleed": false,
+  "likeness": 0.244,
+  "rules": [
+   0.93,
+   6
+  ],
+  "wall": 12.7
+ },
+ {
+  "lang": "Turkish",
+  "k": 1,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 11.7,
+  "bleed": false,
+  "likeness": 0.438,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 9.7
+ },
+ {
+  "lang": "Turkish",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 10.4,
+  "bleed": false,
+  "likeness": 0.347,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 8.9
+ },
+ {
+  "lang": "Vietnamese",
+  "k": 1,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 12.5,
+  "bleed": false,
+  "likeness": 0.437,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 10.4
+ },
+ {
+  "lang": "Vietnamese",
+  "k": 2,
+  "usable": true,
+  "passed": true,
+  "draws": 1,
+  "recall": 1.0,
+  "reason": "words ok (1.00)",
+  "seconds": 12.5,
+  "bleed": false,
+  "likeness": 0.32,
+  "rules": [
+   0.95,
+   3
+  ],
+  "wall": 10.5
+ }
+]

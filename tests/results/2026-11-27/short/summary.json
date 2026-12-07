@@ -1,0 +1,47 @@
+{
+ "twelve": {
+  "renders": 4,
+  "mean_recall": 0.9839,
+  "min_recall": 0.9735,
+  "missing_words_total": 22,
+  "renders_below_0.95": 0,
+  "runaways": 0,
+  "early_stops": 0,
+  "redraws": 0,
+  "failed_takes_kept": 0,
+  "mean_identity": 0.848,
+  "mean_identity_last30": 0.861,
+  "mean_x_realtime": 1.56,
+  "max_peak_gb": 13.47
+ },
+ "raw_whole": {
+  "renders": 4,
+  "mean_recall": 0.9824,
+  "min_recall": 0.9707,
+  "missing_words_total": 24,
+  "renders_below_0.95": 0,
+  "runaways": 0,
+  "early_stops": 0,
+  "redraws": 0,
+  "failed_takes_kept": 0,
+  "mean_identity": 0.857,
+  "mean_identity_last30": 0.815,
+  "mean_x_realtime": 1.54,
+  "max_peak_gb": 14.23
+ },
+ "raw_paragraphs": {
+  "renders": 4,
+  "mean_recall": 0.9868,
+  "min_recall": 0.9735,
+  "missing_words_total": 18,
+  "renders_below_0.95": 0,
+  "runaways": 0,
+  "early_stops": 0,
+  "redraws": 0,
+  "failed_takes_kept": 0,
+  "mean_identity": 0.895,
+  "mean_identity_last30": 0.898,
+  "mean_x_realtime": 1.57,
+  "max_peak_gb": 13.01
+ }
+}

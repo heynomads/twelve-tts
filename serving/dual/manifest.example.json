@@ -1,0 +1,24 @@
+{
+  "_comment": "serve_dual.py refuses to start if any listed file's SHA-256 differs. warm_control_sha256 = sha256 of the SECOND render of warmup-request.json on the qualified build (PCM bytes).",
+  "hashes": {
+    "launch.json": "<sha256>",
+    "serve.py": "<sha256>",
+    "serve_dual.py": "<sha256>",
+    "gateway.py": "<sha256>",
+    "warmup-request.json": "<sha256>",
+    "reference-bank.json": "<sha256>",
+    "voice_a.reference.pt": "<sha256>",
+    "refs/voice_a_reference.wav": "<sha256>",
+    "overlay/sitecustomize.py": "<sha256>",
+    "overlay/mps_memory.py": "<sha256>",
+    "overlay/banked_vocoder.py": "<sha256>",
+    "overlay/shared_pipeline.py": "<sha256>",
+    "overlay/flashinfer_overlay.py": "<sha256>",
+    "overlay/flashinfer_retention.py": "<sha256>",
+    "overlay/retention_state.py": "<sha256>",
+    "overlay/stop_sampling.py": "<sha256>",
+    "overlay/cache_privacy.py": "<sha256>",
+    "overlay/checker_proxy.py": "<sha256>"
+  },
+  "warm_control_sha256": "<sha256>"
+}

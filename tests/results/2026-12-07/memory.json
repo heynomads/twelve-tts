@@ -1,0 +1,8 @@
+{
+ "load_seconds": 8.7,
+ "after_load": {
+  "allocated_gb": 12.64,
+  "reserved_gb": 12.85
+ },
+ "max_peak_allocated_gb": 16.96
+}

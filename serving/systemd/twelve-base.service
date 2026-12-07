@@ -1,0 +1,32 @@
+# Simplest serving shape: ONE model (the public base, or a fine-tune via --model-path) under SGLang-Omni,
+# with the memory split that fits a 40-48 GB card. Replace the <...> placeholders.
+# Port 8000 is bound to loopback; reach it through an SSH tunnel or a TLS proxy, never directly from the WAN.
+# Overlays: the qualified single-model releases mounted a release folder on PYTHONPATH (retention C overlay and
+# checker proxy; later releases added the stop control and the private-cache guard). Their sitecustomize is not
+# part of this repo (serving/overlays/sitecustomize.py is the DUAL-model one and requires MPS); write a
+# four-line equivalent, mount it as /overlay and add -e PYTHONPATH=/overlay plus the retention variables.
+[Unit]
+Description=Twelve single-model MOSS-TTS engine (SGLang-Omni)
+After=docker.service twelve-word-check.service network-online.target
+Wants=twelve-word-check.service
+Requires=docker.service
+
+[Service]
+Type=simple
+Restart=always
+RestartSec=10
+TimeoutStartSec=1600
+TimeoutStopSec=60
+ExecStartPre=/usr/local/sbin/twelve-firewall
+ExecStartPre=-/usr/bin/docker rm -f twelve-base
+ExecStartPost=/usr/local/sbin/twelve-base-check
+ExecStop=/usr/bin/docker stop --time 40 twelve-base
+ExecStart=/usr/bin/docker run --rm --init --name twelve-base --gpus all --shm-size 8g -p 127.0.0.1:8000:8000 \
+  -v <BASE_MODEL_DIR>:/base:ro -v <RUNTIME_ROOT>/opt/sglang:/opt/sglang -v <HF_CACHE_DIR>:/root/.cache/huggingface/hub \
+  -e SGLANG_OMNI_STRICT_PORT=1 \
+  -e MOSS_REF_AUDIO_CACHE=0 -e TRANSFORMERS_TRUST_REMOTE_CODE=1 -e HF_HUB_ENABLE_HF_TRANSFER=0 \
+  --entrypoint /bin/bash hongccc/sglang-omni@sha256:ebe4239e29a764ee3a2806385c061c5fd438a26f01458e503d3822dcba5790df \
+  -lc "cd /root; yes y | /opt/sglang/bin/sgl-omni serve --model-path /base --host 0.0.0.0 --port 8000 --mem-fraction-static 0.42 --stages.vocoder.runtime.resources.total_gpu_memory_fraction 0.40 --stages.tts_engine.runtime.resources.total_gpu_memory_fraction 0.45 --stages.vocoder.factory_args.max_batch_size 1 --stages.vocoder.factory_args.stream_slots 3 --stages.vocoder.factory_args.stream_chunk_frames 100 --stages.vocoder.factory_args.coalesce_floor_frames 100"
+
+[Install]
+WantedBy=multi-user.target

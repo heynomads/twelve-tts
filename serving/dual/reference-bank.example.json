@@ -1,0 +1,13 @@
+{
+  "voice_a": {
+    "file": "voice_a.reference.pt",
+    "shape": [324, 12],
+    "sha256": "<sha256 of the int64 code tensor bytes>",
+    "encoder": "Production encoder inside the fully initialized SGLang process (MOSS-Audio-Tokenizer-v2, bf16, cuda:0); captured with overlays/capture_reference.py",
+    "torch_matmul_precision": "highest",
+    "torch_default_dtype": "torch.float32",
+    "torch_threads": 1,
+    "source_audio": "refs/voice_a_reference.wav",
+    "source_audio_sha256": "<sha256>"
+  }
+}

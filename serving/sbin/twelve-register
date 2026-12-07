@@ -1,0 +1,65 @@
+#!/usr/bin/python3
+# Copyright 2026 Marvin Salimi. Licensed under the Apache License, Version 2.0 (see LICENSE).
+"""ExecStartPost for a SINGLE fine-tune engine (container TWELVE_CONTAINER, default twelve-ft): wait for health,
+register each voice's reference clip (uploaded voices live only in server memory, so every (re)start must
+re-register them), then prove the engine end to end with one fixed-seed warm-up render that must pass the
+word checker (recall >= .98, warm-up lead-in heard). Writes a ready record to TWELVE_STATE_DIR.
+
+Environment:
+  TWELVE_CONTAINER   container name                                   (default twelve-ft)
+  TWELVE_VOICES      JSON {"voice_name": "/path/inside/container.wav"} (required; clips <= 30 s)
+  TWELVE_FT_PATH     expected served model id                          (default /ck)
+  TWELVE_STATE_DIR   where to write last-ready.json                    (default /var/lib/twelve)
+"""
+import json, os, subprocess, time
+from pathlib import Path
+
+NAME = os.environ.get('TWELVE_CONTAINER', 'twelve-ft')
+VOICES = json.loads(os.environ['TWELVE_VOICES'])
+MODEL = os.environ.get('TWELVE_FT_PATH', '/ck')
+STATE = Path(os.environ.get('TWELVE_STATE_DIR', '/var/lib/twelve'))
+FIRST = sorted(VOICES)[0]
+
+
+def request(path):
+    return json.loads(subprocess.check_output(['docker', 'exec', NAME, 'curl', '-fsS', '--max-time', '10', 'http://127.0.0.1:8000' + path], text=True, stderr=subprocess.DEVNULL))
+
+
+start = time.monotonic()
+while time.monotonic() - start < 1500:
+    try:
+        h = request('/health')
+        if h.get('running') and h.get('status') == 'healthy': break
+    except Exception: pass
+    time.sleep(5)
+else: raise SystemExit('engine health deadline exceeded')
+existing = request('/v1/audio/voices?names_only=true')['uploaded_voice_names']
+for name, path in VOICES.items():
+    if name not in existing:
+        subprocess.check_call(['docker', 'exec', NAME, 'curl', '-fsS', '--max-time', '90', '-o', '/dev/null', '-F', 'audio_sample=@' + path, '-F', 'consent=true', '-F', 'name=' + name, 'http://127.0.0.1:8000/v1/audio/voices'])
+assert sorted(request('/v1/audio/voices?names_only=true')['uploaded_voice_names']) == sorted(VOICES)
+assert request('/v1/models')['data'][0]['id'] == MODEL
+assert request('/v1/audio/coverage').get('version') == 2
+probe = r'''
+import base64,hashlib,json,subprocess,time,urllib.request,sys
+voice=sys.argv[1]
+p={'model':'moss','voice':voice,'input':'And now, slowly, we begin. Notice the support beneath you. Let one breath arrive and leave at its own pace.','language':'English','seed':2026091299,'stream':True,'response_format':'pcm','max_new_tokens':1200,'stage_params':{'tts_engine':{'text_top_k':1}}}
+t=time.monotonic()
+req=urllib.request.Request('http://127.0.0.1:8000/v1/audio/speech',data=json.dumps(p).encode(),headers={'Content-Type':'application/json'})
+with urllib.request.urlopen(req,timeout=120) as r:
+    assert (r.headers.get('X-Sample-Rate'),r.headers.get('X-Channels'),r.headers.get('X-Bit-Depth'))==('48000','1','16')
+    raw=r.read(10000001)
+assert 96000<len(raw)<10000000
+render_seconds=time.monotonic()-t
+flac=subprocess.run(['ffmpeg','-v','error','-f','s16le','-ar','48000','-ac','1','-i','pipe:0','-ar','16000','-f','flac','pipe:1'],input=raw,capture_output=True,check=True).stdout
+body={'audio_b64':base64.b64encode(flac).decode(),'text':p['input'],'leadin':'And now, slowly, we begin.','language':'en','timestamps':True,'verify':True}
+req=urllib.request.Request('http://127.0.0.1:8000/v1/audio/coverage',data=json.dumps(body).encode(),headers={'Content-Type':'application/json'})
+with urllib.request.urlopen(req,timeout=90) as r: check=json.load(r)
+assert check['recall']>=.98 and check['leadin_ok'] and check['words']
+print(json.dumps({'render_seconds':render_seconds,'raw_seconds':len(raw)/96000,'recall':check['recall'],'sha256':hashlib.sha256(raw).hexdigest(),'total_seconds':time.monotonic()-t}))
+'''
+# The stop override (text_top_k=1) is accepted only for the voice named by TWELVE_FT_VOICE (overlays/stop_sampling.py).
+warmup = json.loads(subprocess.check_output(['docker', 'exec', NAME, '/opt/sglang/bin/python', '-c', probe, FIRST], text=True, timeout=240))
+STATE.mkdir(parents=True, exist_ok=True)
+(STATE / 'last-ready.json').write_text(json.dumps({'ready': True, 'warmup': warmup, 'unix': time.time(), 'startup_seconds': time.monotonic() - start, 'model': MODEL, 'voices': sorted(VOICES)}))
+print('engine, reference voices and word checker ready', flush=True)

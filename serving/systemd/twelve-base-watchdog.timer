@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodic Twelve base engine check
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=60s
+AccuracySec=5s
+Unit=twelve-base-watchdog.service
+
+[Install]
+WantedBy=timers.target

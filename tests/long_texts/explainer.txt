@@ -1,0 +1,9 @@
+Here is a question that sounds simple: how long does it take for light from the Sun to reach the Earth? The answer is about eight minutes and twenty seconds. That means the Sun you see in the sky is always a little out of date. If it suddenly vanished, you would not notice for more than eight minutes.
+
+The reason is distance. The Earth sits about one hundred and fifty million kilometres from the Sun, and light travels at roughly three hundred thousand kilometres per second. Divide one number by the other and you get about five hundred seconds. Astronomers call this distance one astronomical unit, and they use it as a ruler for the whole solar system. Jupiter, for example, is a little more than five of those units away, so its light reaches us after about forty minutes.
+
+This delay has practical consequences. When engineers send commands to a rover on Mars, they cannot steer it like a remote-controlled car. Depending on where both planets are in their orbits, a signal needs between three and twenty-two minutes to arrive. So the rover has to make many small decisions on its own, and the team on Earth plans each day's route in advance.
+
+The same idea works in reverse. When we look at distant stars, we are looking into the past. The light from Sirius, one of the brightest stars in the night sky, left it about eight and a half years ago. Light from the Andromeda galaxy began its journey roughly two and a half million years ago, long before the first humans walked the Earth.
+
+So the next time you step outside on a clear night, remember that the sky above you is not a single moment. It is a collection of messages, each sent at a different time, all arriving together. Some are a few minutes old. Others are older than any mountain on our planet. And every one of them has been travelling, without a pause, until the instant it reached your eyes.

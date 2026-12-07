@@ -1,0 +1,51 @@
+{
+ "pause_text_invented_voice": {
+  "seconds": 24.3,
+  "wall_s": 10.7,
+  "passed": true,
+  "voice": "new voice (invented in take 1, kept for the rest)",
+  "longest_silences_s": [
+   3.04,
+   1.5,
+   0.92
+  ],
+  "takes": [
+   {
+    "text": "Breathe in slowly through your nose.",
+    "attempts": 1,
+    "passed": true,
+    "reason": "words ok (1.00)",
+    "pace_wpm": 147.5,
+    "pace_redraw": ""
+   },
+   {
+    "text": "And now breathe out, gently. Down through your arms, all the way to yo",
+    "attempts": 1,
+    "passed": true,
+    "reason": "words ok (1.00)",
+    "pace_wpm": 200.7,
+    "pace_redraw": ""
+   },
+   {
+    "text": "Rest here for a moment. I will not rush you, and there are no wrong an",
+    "attempts": 1,
+    "passed": true,
+    "reason": "words ok (1.00)",
+    "pace_wpm": 240.8,
+    "pace_redraw": ""
+   }
+  ]
+ },
+ "cli_wall_clock": [
+  {
+   "voice": "reader_11614.wav",
+   "wall_s": 307.3,
+   "summary": "cli_reader_11614.wav: 434.4 s of audio in 62.5 s (7.0x real time), 14 take(s), 1 redraw(s), voice: reader_11614.wav, seed 5"
+  },
+  {
+   "voice": "reader_11697.wav",
+   "wall_s": 68.6,
+   "summary": "cli_reader_11697.wav: 394.8 s of audio in 48.1 s (8.2x real time), 14 take(s), 0 redraw(s), voice: reader_11697.wav, seed 5"
+  }
+ ]
+}

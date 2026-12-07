@@ -1,0 +1,18 @@
+# Gates, audit report and tools (CPU or one CUDA GPU). Rendering, fine-tuning and serving use upstream MOSS-TTS
+# (pinned commit, see docs/FINETUNE.md) and the SGLang-Omni image (pinned digest, see docs/SERVING.md).
+numpy
+soundfile
+scipy
+librosa
+faster-whisper
+speechbrain
+torch
+torchaudio
+# tools/hiss_flicker_scan.py only (GPL-3.0, optional):
+# praat-parselmouth
+# benches and audits on Modal (optional):
+# modal
+# serving/checker and serving/dual/gateway.py:
+fastapi
+uvicorn
+httpx

@@ -1,0 +1,18 @@
+#!/bin/sh
+# Copyright 2026 Marvin Salimi. Licensed under the Apache License, Version 2.0 (see LICENSE).
+# Drop all WAN ingress to the engine port. Clients reach the engine through a pinned SSH tunnel (or a TLS
+# proxy), so no source address is ever allowed through. Runs as ExecStartPre of the engine unit.
+#   TWELVE_WAN_IFACE   public interface name       (default eno1)
+#   TWELVE_ENGINE_PORT engine port                 (default 8000)
+#   TWELVE_LEGACY_ALLOW_CIDR  optional: a previously allowed source CIDR whose RETURN rule should be removed
+set -eu
+IFACE="${TWELVE_WAN_IFACE:-eno1}"
+PORT="${TWELVE_ENGINE_PORT:-8000}"
+iptables -w -N TWELVE-ENGINE 2>/dev/null || true
+iptables -w -C DOCKER-USER -j TWELVE-ENGINE 2>/dev/null || iptables -w -I DOCKER-USER 1 -j TWELVE-ENGINE
+iptables -w -C TWELVE-ENGINE -i "$IFACE" -p tcp --dport "$PORT" -j DROP 2>/dev/null || iptables -w -I TWELVE-ENGINE 1 -i "$IFACE" -p tcp --dport "$PORT" -j DROP
+if [ -n "${TWELVE_LEGACY_ALLOW_CIDR:-}" ]; then
+    while iptables -w -C TWELVE-ENGINE -i "$IFACE" -p tcp --dport "$PORT" -s "$TWELVE_LEGACY_ALLOW_CIDR" -j RETURN 2>/dev/null; do
+        iptables -w -D TWELVE-ENGINE -i "$IFACE" -p tcp --dport "$PORT" -s "$TWELVE_LEGACY_ALLOW_CIDR" -j RETURN
+    done
+fi

@@ -1,0 +1,57 @@
+Twelve: optional frame-weighted loss for the upstream MOSS-TTS Local v1.5 trainer (docs/FINETUNE.md section 4).
+Copyright 2026 Marvin Salimi. The added lines are licensed under the Apache License, Version 2.0 (see LICENSE).
+The context lines are from upstream moss_tts_local_v1.5/finetuning/sft.py (OpenMOSS, Apache-2.0; see NOTICE),
+commit 934d6826, SHA-256 2c4a4db4cb004a5c59f3853ef6147a316236ca749b2165987c732e2edb205544.
+Apply inside a MOSS-TTS checkout at that commit:  git apply <path>/training.patch   (or: patch -p1 < training.patch)
+Or let prepare_training_patch.py write a patched copy after verifying the SHA-256. Unit-tested only; no model
+has been trained with this option.
+
+--- a/moss_tts_local_v1.5/finetuning/sft.py
++++ b/moss_tts_local_v1.5/finetuning/sft.py
+@@ -155,6 +155,14 @@
+         "--gradient-checkpointing-use-reentrant",
+         action="store_true",
+         help="Use PyTorch reentrant activation checkpointing instead of the non-reentrant variant.",
++    )
++    parser.add_argument(
++        "--loss-weighting", choices=("rows", "frames"), default="rows",
++        help="frames: weight each single-row microbatch by target frames / corpus mean."
++    )
++    parser.add_argument(
++        "--require-target-seconds", type=float, default=0,
++        help="Fail before model loading unless a target recording reaches this duration."
+     )
+     parser.add_argument(
+         "--channelwise-loss-weight",
+@@ -911,6 +919,20 @@
+         f"local_train_records={len(records)}"
+     )
+ 
++    if args.require_target_seconds < 0:
++        raise ValueError("require-target-seconds must be nonnegative")
++    frame_counts = [len(record["audio_codes"]) for record in records]
++    if not frame_counts or min(frame_counts) <= 0:
++        raise ValueError("Training requires nonempty target audio codes")
++    if max(frame_counts) / 12.5 < args.require_target_seconds:
++        raise ValueError("No target reaches the required duration; do not label this a long-context repair")
++    if args.loss_weighting == "frames" and (args.per_device_batch_size != 1 or using_pre_sharded_files):
++        raise ValueError("Frame weighting currently requires batch size 1 and unsharded input")
++    mean_target_frames = sum(frame_counts) / len(frame_counts)
++    accelerator.print(f"Target frames: mean={mean_target_frames:.2f}, max={max(frame_counts)}, "
++                      f"rows_after_180s={sum(n > 2250 for n in frame_counts)}, "
++                      f"loss_weighting={args.loss_weighting}")
++
+     need_audio_tokenizer = processor_needs_audio_tokenizer(records)
+     if need_audio_tokenizer:
+         accelerator.print(
+@@ -1075,6 +1097,10 @@
+                     labels=batch["labels"],
+                     channelwise_loss_weight=resolved_channelwise_loss_weight,
+                 )
++                if args.loss_weighting == "frames":
++                    # Audio labels exclude reference, padding and stop-only text.
++                    target_frames = (batch["labels"][..., 1] != -100).sum()
++                    loss = loss * target_frames.to(dtype=loss.dtype) / mean_target_frames
+                 if not is_finite_scalar(loss):
+                     optimizer.zero_grad()
+                     message = (

@@ -1,0 +1,14 @@
+[Unit]
+Description=Check the Twelve base engine and its word checker
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/twelve-base-watchdog
+TimeoutStartSec=45
+StateDirectory=twelve-base-watchdog
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+LimitCORE=0

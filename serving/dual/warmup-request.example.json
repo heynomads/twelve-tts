@@ -1,0 +1,1 @@
+{"model": "moss", "voice": "voice_a", "input": "And now, slowly, we begin. Notice the support beneath you. Let one breath arrive and leave at its own pace.", "language": "English", "seed": 2026091299, "stream": true, "response_format": "pcm", "max_new_tokens": 1200, "stage_params": {"tts_engine": {"text_top_k": 1}}}

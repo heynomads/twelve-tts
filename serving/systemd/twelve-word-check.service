@@ -1,0 +1,21 @@
+# CPU word checker (serving/checker/word_check_service.py). Bind it to the Docker bridge gateway so the
+# engine container can reach it and nothing else can. Replace the <...> placeholders.
+[Unit]
+Description=Twelve MOSS word checker
+After=docker.service
+Requires=docker.service
+
+[Service]
+User=<SERVICE_USER>
+WorkingDirectory=<CHECKER_DIR>
+Environment=MOSS_CHECKER_MODEL=<CHECKER_DIR>/model
+Environment=OMP_NUM_THREADS=3
+Environment=MOSS_CHECKER_THREADS=3
+ExecStart=<CHECKER_DIR>/venv/bin/python3 -m uvicorn word_check_service:app --host <DOCKER_BRIDGE_GATEWAY> --port 8001 --workers 1
+Restart=always
+RestartSec=5
+MemoryMax=4G
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

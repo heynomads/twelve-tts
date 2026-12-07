@@ -1,0 +1,22 @@
+{
+ "full": {
+  "seconds_audio": 56.32,
+  "decode_s": 0.52,
+  "peak": {
+   "allocated_gb": 13.34,
+   "reserved_gb": 14.36
+  }
+ },
+ "chunked": {
+  "seconds_audio": 56.32,
+  "decode_s": 1.16,
+  "peak": {
+   "allocated_gb": 12.95,
+   "reserved_gb": 14.39
+  }
+ },
+ "same_length": true,
+ "correlation": 0.999945,
+ "max_abs_diff": 0.071167,
+ "snr_db": 39.6
+}

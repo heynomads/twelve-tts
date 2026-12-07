@@ -1,0 +1,25 @@
+# Never commit weights, audio, data or secrets.
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.aac
+*.tar
+*.tar.gz
+*.part*
+*.npz
+*.npy
+*.jsonl
+!finetune/rows.example.jsonl
+.env
+*.pem
+*url*.txt
+secrets/
+data/
+out/
+__pycache__/

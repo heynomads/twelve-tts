@@ -1,0 +1,33 @@
+{
+ "columns": [
+  "speaker",
+  "file",
+  "duration",
+  "text",
+  "text_no_preprocessing",
+  "text_normalized",
+  "audio"
+ ],
+ "voices": [
+  {
+   "voice": "reader_9017",
+   "speaker": "9017",
+   "seconds": 18.2,
+   "clips": [
+    "audio/9017_clean/11216/celebratedcrimesv1_03_dumas_0031.flac"
+   ],
+   "source": "Hi-Fi TTS (NVIDIA, CC BY 4.0) data/test.clean-00000-of-00001-ad9def4d041642e2.parquet"
+  },
+  {
+   "voice": "reader_92",
+   "speaker": "92",
+   "seconds": 20.0,
+   "clips": [
+    "audio/92_clean/10425/secretagent_02_conrad_0339.flac",
+    "audio/92_clean/10425/secretagent_02_conrad_0569.flac",
+    "audio/92_clean/10425/secretagent_02_conrad_0639.flac"
+   ],
+   "source": "Hi-Fi TTS (NVIDIA, CC BY 4.0) data/test.clean-00000-of-00001-ad9def4d041642e2.parquet"
+  }
+ ]
+}

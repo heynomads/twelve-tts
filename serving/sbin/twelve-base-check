@@ -1,0 +1,22 @@
+#!/usr/bin/python3
+# Copyright 2026 Marvin Salimi. Licensed under the Apache License, Version 2.0 (see LICENSE).
+# Post-start proof for the BASE service (ExecStartPost). It uploads NOTHING: on the base route every reference
+# travels inline, and an empty server-side voice registry is what makes a stale fine-tune-style request
+# (voice: "<name>") fail loudly instead of rendering a stranger's voice.
+# Environment: TWELVE_BASE_CONTAINER (default twelve-base).
+import json, os, subprocess, time
+NAME = os.environ.get('TWELVE_BASE_CONTAINER', 'twelve-base')
+def request(path):
+    return json.loads(subprocess.check_output(['docker', 'exec', NAME, 'curl', '-fsS', '--max-time', '10', 'http://127.0.0.1:8000' + path], text=True, stderr=subprocess.DEVNULL))
+start = time.monotonic()
+while time.monotonic() - start < 1500:
+    try:
+        h = request('/health')
+        if h.get('running') and h.get('status') == 'healthy': break
+    except Exception: pass
+    time.sleep(5)
+else: raise SystemExit('base model health deadline exceeded')
+assert request('/v1/models')['data'][0]['id'] == '/base', 'served model is not the base model'
+assert request('/v1/audio/coverage').get('version') == 2, 'word checker proxy missing'
+assert request('/v1/audio/voices?names_only=true')['uploaded_voice_names'] == [], 'no voice may be registered on the base route'
+print('base model, word checker and empty voice registry ready', flush=True)

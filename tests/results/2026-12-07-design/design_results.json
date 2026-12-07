@@ -1,0 +1,929 @@
+[
+ {
+  "brief": "captain",
+  "lang": "English",
+  "idx": 1,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.5 kHz < 7 kHz)"
+  ],
+  "rolloff": 457,
+  "recall": 1.0,
+  "likeness": {
+   "nearest": "libritts_1743",
+   "cosine": 0.317,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 90.15881275053772,
+  "seconds": 14.2
+ },
+ {
+  "brief": "captain",
+  "lang": "English",
+  "idx": 2,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.7 kHz < 7 kHz)"
+  ],
+  "rolloff": 738,
+  "recall": 1.0,
+  "likeness": {
+   "nearest": "libritts_8297",
+   "cosine": 0.348,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 117.93847182543013,
+  "seconds": 12.9
+ },
+ {
+  "brief": "captain",
+  "lang": "English",
+  "idx": 3,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.3 kHz < 7 kHz)"
+  ],
+  "rolloff": 328,
+  "recall": 1.0,
+  "likeness": {
+   "nearest": "libritts_652",
+   "cosine": 0.312,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 100.32638499462114,
+  "seconds": 13.7
+ },
+ {
+  "brief": "captain",
+  "lang": "English",
+  "idx": 4,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.5 kHz < 7 kHz)"
+  ],
+  "rolloff": 480,
+  "recall": 1.0,
+  "likeness": {
+   "nearest": "libritts_4018",
+   "cosine": 0.248,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 115.91235947098146,
+  "seconds": 12.3
+ },
+ {
+  "brief": "captain",
+  "lang": "English",
+  "idx": 5,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.5 kHz < 7 kHz)"
+  ],
+  "rolloff": 498,
+  "recall": 1.0,
+  "likeness": {
+   "nearest": "libritts_2902",
+   "cosine": 0.293,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 105.67990483153781,
+  "seconds": 15.0
+ },
+ {
+  "brief": "captain",
+  "lang": "English",
+  "idx": 6,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.4 kHz < 7 kHz)",
+   "skipped: 'it was the kind of quiet day that asks for nothing at all' (recall 0.69)"
+  ],
+  "rolloff": 363,
+  "recall": 0.6905,
+  "likeness": {
+   "nearest": "libritts_251",
+   "cosine": 0.26,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 100.32638499462114,
+  "seconds": 8.0
+ },
+ {
+  "brief": "radio",
+  "lang": "English",
+  "idx": 1,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 1.0 kHz < 7 kHz)"
+  ],
+  "rolloff": 973,
+  "recall": 1.0,
+  "likeness": {
+   "nearest": "libritts_6345",
+   "cosine": 0.36,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 258.7157239302852,
+  "seconds": 16.6
+ },
+ {
+  "brief": "radio",
+  "lang": "English",
+  "idx": 2,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.7 kHz < 7 kHz)"
+  ],
+  "rolloff": 656,
+  "recall": 1.0,
+  "likeness": {
+   "nearest": "libritts_4214",
+   "cosine": 0.421,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 205.34280616382452,
+  "seconds": 13.1
+ },
+ {
+  "brief": "radio",
+  "lang": "English",
+  "idx": 3,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.6 kHz < 7 kHz)"
+  ],
+  "rolloff": 621,
+  "recall": 1.0,
+  "likeness": {
+   "nearest": "libritts_6818",
+   "cosine": 0.467,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 201.81513966089148,
+  "seconds": 12.8
+ },
+ {
+  "brief": "radio",
+  "lang": "English",
+  "idx": 4,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.6 kHz < 7 kHz)"
+  ],
+  "rolloff": 633,
+  "recall": 1.0,
+  "likeness": {
+   "nearest": "libritts_8173",
+   "cosine": 0.484,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 234.51839242421903,
+  "seconds": 13.0
+ },
+ {
+  "brief": "radio",
+  "lang": "English",
+  "idx": 5,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.6 kHz < 7 kHz)"
+  ],
+  "rolloff": 586,
+  "recall": 1.0,
+  "likeness": {
+   "nearest": "libritts_4051",
+   "cosine": 0.443,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 200.65276998924227,
+  "seconds": 17.0
+ },
+ {
+  "brief": "radio",
+  "lang": "English",
+  "idx": 6,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.8 kHz < 7 kHz)"
+  ],
+  "rolloff": 762,
+  "recall": 1.0,
+  "likeness": {
+   "nearest": "libritts_6319",
+   "cosine": 0.408,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 191.59161272559598,
+  "seconds": 16.0
+ },
+ {
+  "brief": "commentator",
+  "lang": "English",
+  "idx": 1,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 1.9 kHz < 7 kHz)"
+  ],
+  "rolloff": 1887,
+  "recall": 1.0,
+  "likeness": {
+   "nearest": "libritts_6818",
+   "cosine": 0.341,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 327.84966162105496,
+  "seconds": 10.3
+ },
+ {
+  "brief": "commentator",
+  "lang": "English",
+  "idx": 2,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 2.6 kHz < 7 kHz)"
+  ],
+  "rolloff": 2555,
+  "recall": 1.0,
+  "likeness": {
+   "nearest": "libritts_2300",
+   "cosine": 0.376,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 227.84210902812464,
+  "seconds": 9.9
+ },
+ {
+  "brief": "commentator",
+  "lang": "English",
+  "idx": 3,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 1.1 kHz < 7 kHz)",
+   "too close to a real public speaker (ECAPA 0.61)"
+  ],
+  "rolloff": 1125,
+  "recall": 1.0,
+  "likeness": {
+   "nearest": "libritts_2277",
+   "cosine": 0.61,
+   "band": "review by blind listening",
+   "pool_size": 483
+  },
+  "f0": 247.7480592581843,
+  "seconds": 9.8
+ },
+ {
+  "brief": "commentator",
+  "lang": "English",
+  "idx": 4,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 1.0 kHz < 7 kHz)"
+  ],
+  "rolloff": 996,
+  "recall": 0.9762,
+  "likeness": {
+   "nearest": "libritts_839",
+   "cosine": 0.275,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 275.68760519928844,
+  "seconds": 13.8
+ },
+ {
+  "brief": "commentator",
+  "lang": "English",
+  "idx": 5,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 1.4 kHz < 7 kHz)"
+  ],
+  "rolloff": 1430,
+  "recall": 0.9762,
+  "likeness": {
+   "nearest": "libritts_5163",
+   "cosine": 0.29,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 365.8792855813829,
+  "seconds": 10.3
+ },
+ {
+  "brief": "commentator",
+  "lang": "English",
+  "idx": 6,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.7 kHz < 7 kHz)",
+   "skipped: 'it was the kind of quiet day that asks for nothing at all' (recall 0.69)"
+  ],
+  "rolloff": 668,
+  "recall": 0.6905,
+  "likeness": {
+   "nearest": "libritts_8224",
+   "cosine": 0.372,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 144.363004329854,
+  "seconds": 8.0
+ },
+ {
+  "brief": "grandmother",
+  "lang": "English",
+  "idx": 1,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.6 kHz < 7 kHz)"
+  ],
+  "rolloff": 586,
+  "recall": 1.0,
+  "likeness": {
+   "nearest": "libritts_700",
+   "cosine": 0.394,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 201.81513966089148,
+  "seconds": 14.5
+ },
+ {
+  "brief": "grandmother",
+  "lang": "English",
+  "idx": 2,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.7 kHz < 7 kHz)"
+  ],
+  "rolloff": 668,
+  "recall": 1.0,
+  "likeness": {
+   "nearest": "mls_italian_280",
+   "cosine": 0.375,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 172.6720296012984,
+  "seconds": 15.0
+ },
+ {
+  "brief": "grandmother",
+  "lang": "English",
+  "idx": 3,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.6 kHz < 7 kHz)"
+  ],
+  "rolloff": 574,
+  "recall": 1.0,
+  "likeness": {
+   "nearest": "libritts_302",
+   "cosine": 0.257,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 117.25919621210952,
+  "seconds": 19.3
+ },
+ {
+  "brief": "grandmother",
+  "lang": "English",
+  "idx": 4,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 1.7 kHz < 7 kHz)"
+  ],
+  "rolloff": 1699,
+  "recall": 1.0,
+  "likeness": {
+   "nearest": "mls_portuguese_7925",
+   "cosine": 0.327,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 217.55312482274653,
+  "seconds": 15.1
+ },
+ {
+  "brief": "grandmother",
+  "lang": "English",
+  "idx": 5,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.5 kHz < 7 kHz)"
+  ],
+  "rolloff": 516,
+  "recall": 1.0,
+  "likeness": {
+   "nearest": "mls_german_12379",
+   "cosine": 0.265,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 172.6720296012984,
+  "seconds": 18.2
+ },
+ {
+  "brief": "grandmother",
+  "lang": "English",
+  "idx": 6,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.5 kHz < 7 kHz)"
+  ],
+  "rolloff": 527,
+  "recall": 1.0,
+  "likeness": {
+   "nearest": "libritts_3879",
+   "cosine": 0.335,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 146.88642519655863,
+  "seconds": 13.9
+ },
+ {
+  "brief": "doctor",
+  "lang": "English",
+  "idx": 1,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.9 kHz < 7 kHz)"
+  ],
+  "rolloff": 938,
+  "recall": 1.0,
+  "likeness": {
+   "nearest": "libritts_2035",
+   "cosine": 0.44,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 235.87694365086028,
+  "seconds": 11.1
+ },
+ {
+  "brief": "doctor",
+  "lang": "English",
+  "idx": 2,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.7 kHz < 7 kHz)"
+  ],
+  "rolloff": 715,
+  "recall": 1.0,
+  "likeness": {
+   "nearest": "libritts_6818",
+   "cosine": 0.444,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 201.81513966089148,
+  "seconds": 15.0
+ },
+ {
+  "brief": "doctor",
+  "lang": "English",
+  "idx": 3,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.6 kHz < 7 kHz)"
+  ],
+  "rolloff": 598,
+  "recall": 1.0,
+  "likeness": {
+   "nearest": "libritts_3440",
+   "cosine": 0.494,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 198.92258571563994,
+  "seconds": 11.1
+ },
+ {
+  "brief": "doctor",
+  "lang": "English",
+  "idx": 4,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.7 kHz < 7 kHz)"
+  ],
+  "rolloff": 703,
+  "recall": 0.9762,
+  "likeness": {
+   "nearest": "libritts_6319",
+   "cosine": 0.509,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 201.81513966089148,
+  "seconds": 12.4
+ },
+ {
+  "brief": "doctor",
+  "lang": "English",
+  "idx": 5,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.4 kHz < 7 kHz)"
+  ],
+  "rolloff": 422,
+  "recall": 1.0,
+  "likeness": {
+   "nearest": "libritts_1993",
+   "cosine": 0.546,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 207.72877464147433,
+  "seconds": 16.1
+ },
+ {
+  "brief": "doctor",
+  "lang": "English",
+  "idx": 6,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.6 kHz < 7 kHz)"
+  ],
+  "rolloff": 615,
+  "recall": 0.9762,
+  "likeness": {
+   "nearest": "libritts_839",
+   "cosine": 0.412,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 123.51626839721905,
+  "seconds": 14.1
+ },
+ {
+  "brief": "teacher_zh",
+  "lang": "Chinese",
+  "idx": 1,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.3 kHz < 7 kHz)"
+  ],
+  "rolloff": 270,
+  "recall": 0.9792,
+  "likeness": {
+   "nearest": "mls_french_4482",
+   "cosine": 0.301,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 82.91477279806656,
+  "seconds": 18.5
+ },
+ {
+  "brief": "teacher_zh",
+  "lang": "Chinese",
+  "idx": 2,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.5 kHz < 7 kHz)"
+  ],
+  "rolloff": 451,
+  "recall": 0.9792,
+  "likeness": {
+   "nearest": "libritts_6880",
+   "cosine": 0.337,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 108.15005551329962,
+  "seconds": 15.2
+ },
+ {
+  "brief": "teacher_zh",
+  "lang": "Chinese",
+  "idx": 3,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.5 kHz < 7 kHz)"
+  ],
+  "rolloff": 457,
+  "recall": 0.9792,
+  "likeness": {
+   "nearest": "libritts_4350",
+   "cosine": 0.33,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 141.88293432325779,
+  "seconds": 13.3
+ },
+ {
+  "brief": "teacher_zh",
+  "lang": "Chinese",
+  "idx": 4,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.7 kHz < 7 kHz)"
+  ],
+  "rolloff": 703,
+  "recall": 0.9792,
+  "likeness": {
+   "nearest": "libritts_6880",
+   "cosine": 0.293,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 88.35402348603154,
+  "seconds": 18.2
+ },
+ {
+  "brief": "teacher_zh",
+  "lang": "Chinese",
+  "idx": 5,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.4 kHz < 7 kHz)"
+  ],
+  "rolloff": 416,
+  "recall": 0.9792,
+  "likeness": {
+   "nearest": "mls_dutch_4429",
+   "cosine": 0.335,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 113.26491752180321,
+  "seconds": 15.4
+ },
+ {
+  "brief": "teacher_zh",
+  "lang": "Chinese",
+  "idx": 6,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.5 kHz < 7 kHz)"
+  ],
+  "rolloff": 469,
+  "recall": 0.9792,
+  "likeness": {
+   "nearest": "mls_dutch_4429",
+   "cosine": 0.319,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 71.14694703089609,
+  "seconds": 16.7
+ },
+ {
+  "brief": "german",
+  "lang": "German",
+  "idx": 1,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.5 kHz < 7 kHz)",
+   "skipped: 'irgendwo spielte ein' (recall 0.64)"
+  ],
+  "rolloff": 521,
+  "recall": 0.6364,
+  "likeness": {
+   "nearest": "libritts_6836",
+   "cosine": 0.222,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 117.93847182543013,
+  "seconds": 13.2
+ },
+ {
+  "brief": "german",
+  "lang": "German",
+  "idx": 2,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.5 kHz < 7 kHz)",
+   "skipped: 'ein paar boote schaukelten' (recall 0.39)"
+  ],
+  "rolloff": 457,
+  "recall": 0.3939,
+  "likeness": {
+   "nearest": "mls_german_4705",
+   "cosine": 0.175,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 124.2317908609653,
+  "seconds": 10.3
+ },
+ {
+  "brief": "german",
+  "lang": "German",
+  "idx": 3,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.5 kHz < 7 kHz)",
+   "skipped: 'paar boote schaukelten' (recall 0.55)"
+  ],
+  "rolloff": 504,
+  "recall": 0.5455,
+  "likeness": {
+   "nearest": "libritts_6147",
+   "cosine": 0.197,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 126.40332431458029,
+  "seconds": 12.2
+ },
+ {
+  "brief": "german",
+  "lang": "German",
+  "idx": 4,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 1.0 kHz < 7 kHz)",
+   "skipped: 'irgendwo spielte ein' (recall 0.48)"
+  ],
+  "rolloff": 955,
+  "recall": 0.4848,
+  "likeness": {
+   "nearest": "libritts_6880",
+   "cosine": 0.274,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 129.3578619651426,
+  "seconds": 12.4
+ },
+ {
+  "brief": "german",
+  "lang": "German",
+  "idx": 5,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.5 kHz < 7 kHz)",
+   "skipped: 'paar boote schaukelten am steg und irgendwo spielte ein radio ein altes lied ich blieb eine weile stehen und horte einfach zu bevor ich weiterging' (recall 0.21)"
+  ],
+  "rolloff": 504,
+  "recall": 0.2121,
+  "likeness": {
+   "nearest": "mls_spanish_4747",
+   "cosine": 0.277,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 131.6189975633551,
+  "seconds": 14.7
+ },
+ {
+  "brief": "german",
+  "lang": "German",
+  "idx": 6,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 1.0 kHz < 7 kHz)",
+   "skipped: 'der hafen war still an diesem' (recall 0.42)"
+  ],
+  "rolloff": 967,
+  "recall": 0.4242,
+  "likeness": {
+   "nearest": "libritts_6848",
+   "cosine": 0.206,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 144.363004329854,
+  "seconds": 16.9
+ },
+ {
+  "brief": "spanish",
+  "lang": "Spanish",
+  "idx": 1,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.7 kHz < 7 kHz)",
+   "word recall 0.94 < 0.95"
+  ],
+  "rolloff": 744,
+  "recall": 0.9429,
+  "likeness": {
+   "nearest": "libritts_4153",
+   "cosine": 0.307,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 191.59161272559598,
+  "seconds": 13.0
+ },
+ {
+  "brief": "spanish",
+  "lang": "Spanish",
+  "idx": 2,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 1.7 kHz < 7 kHz)",
+   "word recall 0.89 < 0.95"
+  ],
+  "rolloff": 1652,
+  "recall": 0.8857,
+  "likeness": {
+   "nearest": "libritts_8238",
+   "cosine": 0.248,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 242.7886656724614,
+  "seconds": 11.5
+ },
+ {
+  "brief": "spanish",
+  "lang": "Spanish",
+  "idx": 3,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.2 kHz < 7 kHz)",
+   "word recall 0.89 < 0.95"
+  ],
+  "rolloff": 246,
+  "recall": 0.8857,
+  "likeness": {
+   "nearest": "mls_spanish_12525",
+   "cosine": 0.394,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 212.58420458456652,
+  "seconds": 14.8
+ },
+ {
+  "brief": "spanish",
+  "lang": "Spanish",
+  "idx": 4,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.6 kHz < 7 kHz)",
+   "word recall 0.83 < 0.95"
+  ],
+  "rolloff": 562,
+  "recall": 0.8286,
+  "likeness": {
+   "nearest": "libritts_7794",
+   "cosine": 0.446,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 240.0,
+  "seconds": 15.1
+ },
+ {
+  "brief": "spanish",
+  "lang": "Spanish",
+  "idx": 5,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.6 kHz < 7 kHz)",
+   "skipped: 'puerto estaba tranquilo' (recall 0.86)"
+  ],
+  "rolloff": 586,
+  "recall": 0.8571,
+  "likeness": {
+   "nearest": "mls_french_10179",
+   "cosine": 0.361,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 267.8393142312535,
+  "seconds": 16.8
+ },
+ {
+  "brief": "spanish",
+  "lang": "Spanish",
+  "idx": 6,
+  "passed": false,
+  "reasons": [
+   "muffled, phone-like sound (rolloff 0.6 kHz < 7 kHz)",
+   "skipped: 'antigua me quede alli un rato solo escuchando antes de seguir mi camino' (recall 0.51)"
+  ],
+  "rolloff": 598,
+  "recall": 0.5143,
+  "likeness": {
+   "nearest": "libritts_6938",
+   "cosine": 0.329,
+   "band": "clear",
+   "pool_size": 483
+  },
+  "f0": 257.22563100871037,
+  "seconds": 8.0
+ }
+]

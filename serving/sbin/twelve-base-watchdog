@@ -1,0 +1,76 @@
+#!/usr/bin/python3
+# Copyright 2026 Marvin Salimi. Licensed under the Apache License, Version 2.0 (see LICENSE).
+"""Watch the active base engine and its word checker (run every minute by twelve-base-watchdog.timer).
+
+Three consecutive failed one-minute probes trigger ONE restart at most every 30 minutes. A checker fault
+restarts the CPU checker only, never the healthy GPU model. An intentionally stopped engine stays stopped.
+`--check-only` prints the probe result and exits 0/1 without restarting anything.
+"""
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+from urllib.request import build_opener, ProxyHandler
+
+STATE = Path('/var/lib/twelve-base-watchdog/state.json')
+BASE = 'twelve-base.service'
+CHECKER = 'twelve-word-check.service'
+http = build_opener(ProxyHandler({}))
+
+
+def request(path):
+    with http.open('http://127.0.0.1:8000' + path, timeout=8) as response:
+        return json.loads(response.read(65536))
+
+
+def probe():
+    health = request('/health')
+    models = request('/v1/models').get('data', [])
+    if not (health.get('running') and health.get('status') == 'healthy'
+            and len(models) == 1 and models[0].get('id') == '/base'):
+        return BASE
+    try:
+        if request('/v1/audio/coverage').get('version') != 2:
+            return CHECKER
+    except Exception:
+        return CHECKER
+    return None
+
+
+def main():
+    substate = subprocess.check_output(
+        ['systemctl', 'show', BASE, '--property=SubState', '--value'], text=True).strip()
+    # Startup has its own long warm-up check; an intentional stop/rollback stays stopped.
+    if substate != 'running':
+        print(json.dumps({'checked': False, 'substate': substate}))
+        return
+    try:
+        target = probe()
+    except Exception:
+        target = BASE
+    now = time.time()
+    if '--check-only' in sys.argv:
+        print(json.dumps({'healthy': target is None, 'failed_service': target}))
+        raise SystemExit(0 if target is None else 1)
+    try:
+        previous = json.loads(STATE.read_text())
+    except (OSError, ValueError):
+        previous = {}
+    failures = (previous.get('failures', 0) + 1
+                if target and previous.get('failed_service') == target else int(bool(target)))
+    result = {'healthy': target is None, 'failed_service': target,
+              'failures': failures, 'checked_at': now,
+              'last_restart_at': previous.get('last_restart_at', 0)}
+    if target and failures >= 3 and now - result['last_restart_at'] >= 1800:
+        subprocess.run(['systemctl', 'restart', '--no-block', target], check=True)
+        result.update(last_restart_at=now, failures=0, restart_requested=target)
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    pending = STATE.with_suffix('.tmp')
+    pending.write_text(json.dumps(result))
+    pending.replace(STATE)
+    print(json.dumps(result))
+
+
+if __name__ == '__main__':
+    main()

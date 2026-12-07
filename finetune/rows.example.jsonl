@@ -1,0 +1,2 @@
+{"id": "short_000001", "audio": "<DATA_DIR>/clips/short_000001.wav", "text": "Let the shoulders soften as you breathe out.", "ref_audio": "<DATA_DIR>/reference/voice_a_reference.wav", "language": "English"}
+{"id": "long_000001", "audio": "<DATA_DIR>/long/long_000001.wav", "text": "<the exact transcript of every stitched clip, in order, joined with spaces>", "ref_audio": "<DATA_DIR>/reference/voice_a_reference.wav", "language": "English"}
