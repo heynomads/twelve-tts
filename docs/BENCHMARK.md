@@ -25,7 +25,8 @@ Raw data: [`tests/results/2026-12-07/`](../tests/results/2026-12-07/). Script: [
 
 - **Cost:** at 11.4x generation speed on a $2.327/h L40S, one hour of speech takes about $0.20 of GPU generation
   time; the whole command with every take checked ran at 6.8x once loaded (57.8 s for 394.8 s), about **$0.35** per
-  hour of speech.
+  hour of speech. The same card rented from RunPod (list price $1.09/h, 7 Dec 2026): about **$0.16** per hour
+  of speech at the measured speed.
 - **A whole command:** `twelve say` on the same story, one voice: 394.8 s of audio in about 68 s wall clock, loading
   and word checks included (5.8x real time end to end; 48-50 s of model time). The very first call after a machine
   starts also reads the 9 GB of weights from disk: on the AWS gp3 volume (125 MB/s baseline) that took 126 s once,

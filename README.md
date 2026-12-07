@@ -50,12 +50,13 @@ the first draw; in our earlier production use about 3 % of cloned chunks ran awa
 
 | one hour of finished speech | cost |
 |---|---|
-| ElevenLabs API, v3 / Multilingual v2 (list price $0.08 per 1,000 characters, 1 Dec 2026) | about **$4.74** |
-| `twelve` on one rented NVIDIA L40S (AWS on-demand $2.327/h; the whole command, every take checked, 6.8x real time) | about **$0.35** |
+| ElevenLabs API, v4 / v3 / Multilingual v2 (list price $0.08 per 1,000 characters, checked 7 Dec 2026) | about **$4.74** |
+| `twelve` on one rented NVIDIA L40S (RunPod list price $1.09/h, 7 Dec 2026; the whole command, every take checked, 6.8x real time: an hour of speech in about 9 minutes) | about **$0.16** |
 | the open model under SGLang-Omni on one H100 SXM5 ($4.29/h), 16 requests at once, 82x real time ([docs/SERVING.md](docs/SERVING.md)) | about **$0.05** |
 
 An hour of speech is about 59,000 characters (measured on our 8-minute story). GPU prices are on-demand rental
-prices; the SGLang-Omni figure is the stock model at full load. Quality is a separate question: listen first.
+prices. We measured the speed on a dedicated L40S at AWS (on-demand $2.327/h, where the same run costs about $0.35);
+the same card rents for less elsewhere. The SGLang-Omni figure is the stock model at full load. Quality is a separate question: listen first.
 
 ## Your voice: describe it, invent it, or clone it
 
