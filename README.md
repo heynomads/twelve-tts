@@ -100,7 +100,10 @@ Measured on 7 Dec 2026 (one NVIDIA L4, a functional test; raw data in `docs/VOIC
 - **Languages:** all 31 that MOSS-TTS Local v1.5 speaks (`--language Hindi`); new voices were invented and checked in
   every one of them (7 Dec 2026). The benchmark numbers above are English.
 - **The voice:** a cloned voice is as good as its clip (10-30 s, clean, one speaker). An invented voice is a new draw
-  every time unless you keep it (`twelve voices save`).
+  every time unless you keep it (`twelve voices save`). Every voice in our benchmark is a volunteer LibriVox reader
+  recorded at home. A clean studio clip of a voice you have the right to use, or a fine-tune on a few hours of one
+  ([docs/FINETUNE.md](docs/FINETUNE.md)), is where the model sounds its best; we keep the benchmark to public voices
+  so anyone can check it.
 - **What every take must pass:** no skipped phrase, no missing "not", "no", "never" or number, at least 95 % of
   its words heard (one misheard word never fails a take), no repeated text, nothing spoken after the last word, a
   sane length. A failing take is heard again more carefully, then redrawn, up to 5 draws. Speech recognition is not perfect, so
