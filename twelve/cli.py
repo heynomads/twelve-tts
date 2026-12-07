@@ -11,6 +11,9 @@
   twelve voices                                        the library and your saved voices, with preview links
   twelve voices save captain invented/voice_2.wav      keep a voice under a name
   twelve screen clip.wav                               music-bleed and likeness screens (public speaker pool)
+  twelve finetune prepare recordings/ --out myvoice/   a real clone: 1-3 h of one voice -> training data
+  twelve finetune train myvoice/                       fine-tune on one 80 GB GPU (about an hour)
+  twelve finetune check myvoice/model                  the fine-tune against a plain 10-s clone
   twelve serve                                         OpenAI-style speech API on http://127.0.0.1:8000
 """
 import argparse
@@ -213,6 +216,25 @@ def cmd_screen(a):
     return 1 if res["music_bleed"]["flagged"] or res.get("likeness", {}).get("cosine", 0) >= 0.70 else 0
 
 
+def cmd_ft_prepare(a):
+    from .finetune import prepare
+    prepare(a.recordings, a.out, language=a.language, whisper=a.whisper, max_hours=a.max_hours,
+            speaker_check=not a.no_speaker_check, device=a.device)
+    return 0
+
+
+def cmd_ft_train(a):
+    from .finetune import train
+    train(a.data, run_dir=a.out, recipe=a.recipe, python=a.python, dry_run=a.dry_run)
+    return 0
+
+
+def cmd_ft_check(a):
+    from .finetune import check
+    check(a.model, voice=a.voice, language=a.language, out_dir=a.out)
+    return 0
+
+
 def cmd_serve(a):
     from .server import run
     run(a)
@@ -275,6 +297,30 @@ def main(argv=None):
 
     q = sub.add_parser("screen", help="music-bleed and likeness screens for a clip")
     q.add_argument("clip"); q.add_argument("--pool", default=None); q.set_defaults(fn=cmd_screen)
+
+    q = sub.add_parser("finetune", help="a real clone: train the model on 1-3 hours of one voice")
+    fs = q.add_subparsers(dest="ft", required=True)
+    f = fs.add_parser("prepare", help="recordings -> clips, transcripts and a reference clip (any machine)")
+    f.add_argument("recordings", nargs="+", help="audio files or folders (wav, flac, mp3, m4a, ...)")
+    f.add_argument("--out", required=True, help="folder for the training data")
+    f.add_argument("--language", default="English")
+    f.add_argument("--whisper", default=None, help="faster-whisper model (default: large-v3 on a GPU, small on CPU)")
+    f.add_argument("--max-hours", type=float, default=3.5, help="use at most this much speech (default 3.5)")
+    f.add_argument("--no-speaker-check", action="store_true", help="keep clips that sound like another voice")
+    f.add_argument("--device", default="auto"); f.set_defaults(fn=cmd_ft_prepare)
+    f = fs.add_parser("train", help="fine-tune on the prepared folder (one 80 GB NVIDIA GPU)")
+    f.add_argument("data", help="the folder from `twelve finetune prepare`")
+    f.add_argument("--out", default=None, help="run folder (default: the data folder)")
+    f.add_argument("--recipe", choices=["standard", "long-form"], default="standard",
+                   help="standard: the public demo voice's recipe (default); long-form: our production voice's")
+    f.add_argument("--python", default=None, help="a Python that already has OpenMOSS's trainer installed")
+    f.add_argument("--dry-run", action="store_true", help="write the rows and print the commands, train nothing")
+    f.set_defaults(fn=cmd_ft_train)
+    f = fs.add_parser("check", help="render test texts: fine-tune vs. the base model cloning the same clip")
+    f.add_argument("model", help="the fine-tune folder (<run>/model)")
+    f.add_argument("--voice", default=None, help="reference clip (default: the one saved with the fine-tune)")
+    f.add_argument("--language", default="English"); f.add_argument("--out", default="finetune_check")
+    f.set_defaults(fn=cmd_ft_check)
 
     q = sub.add_parser("serve", help="OpenAI-style /v1/audio/speech server")
     engine_args(q); q.add_argument("--host", default="127.0.0.1"); q.add_argument("--port", type=int, default=8000)

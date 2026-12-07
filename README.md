@@ -21,6 +21,7 @@ twelve design "a retired ferry captain, warm, deep and slow" --save captain   # 
 twelve say story.txt -v captain -o story.wav # ... read a whole text in it
 twelve invent -n 4 --language Hindi          # new native voices in any of 31 languages, each checked
 twelve say "Hello there." -o new.wav         # no voice: the model invents one and keeps it for the whole text
+twelve finetune prepare recordings/ --out myvoice/   # a real clone from 1-3 h of one voice (then train, check)
 twelve serve                                 # OpenAI-style /v1/audio/speech on 127.0.0.1:8000
 ```
 
@@ -66,6 +67,7 @@ the same card rents for less elsewhere. The SGLang-Omni figure is the stock mode
 | **Invent it** | `twelve invent --language Hindi`: the model invents a new speaker while speaking that language, so it sounds native | all 31 |
 | **Clone it** | `twelve clone clip.wav "..."`: a 10-30 s clip you have the right to use | all 31 |
 | **Pick one** | 20 screened voices in the library (`twelve voices`) | English |
+| **Train it** | `twelve finetune`: a real clone from 1-3 hours of one voice ([below](#a-real-clone-fine-tune-on-one-voice)) | all 31 |
 
 Every new voice is checked before you get it: its words heard back in its own language, studio-band sound (draws
 that sound like a phone line are dropped), no music or tonal hum in the pauses, and likeness against 6,692 real
@@ -89,6 +91,48 @@ Measured on 7 Dec 2026 (one NVIDIA L4, a functional test; raw data in `docs/VOIC
 - A voice designed in English can read other languages too, with an English accent; for a native voice, invent it
   in that language. VoiceGenerator itself only speaks English and Chinese (German and Spanish briefs: 21-94 % of
   the words), so `twelve design` says so instead of guessing.
+
+## A real clone: fine-tune on one voice
+
+A 10-30 s clip gives a clone in seconds, and it is only as good as that clip. A fine-tune learns the voice itself
+from 1-3 hours of recordings: its timbre, its room, the way it reads. Our public demo voice was made this way
+([listen](https://huggingface.co/heynomads/twelve-demo-voice)): 3.5 hours of one LibriVox reader, 52 minutes and
+about $5 on one rented H100; 99.7 % of the words heard with its reference clip, against 98.9 % for the base model
+cloning the same clip ([demo/README.md](demo/README.md)).
+
+Only use a voice you have the right to use: your own, or one whose owner agreed in writing.
+
+1. **Collect 1-3 hours of one speaker** (our fine-tunes used 2.5-3.5 h). Any format and any length per file
+   (ffmpeg reads mp3 and m4a): audiobook chapters, a solo podcast, your own reading. One voice, no music, no second
+   speaker (Twelve drops clips that sound like another voice, but fewer is better). A quiet room matters more than an
+   expensive microphone: the fine-tune learns the room too.
+2. **Prepare**, on any computer (a GPU makes it faster):
+   ```bash
+   twelve finetune prepare recordings/ --out myvoice/
+   ```
+   It transcribes everything with word timings, cuts 2-20 s sentence clips at real pauses, drops clips with an
+   unsure transcript, a cut word, distortion or another voice, and chains the voice's slowest clean sentences into a
+   25-29.5 s reference clip (the reference sets the pace). `myvoice/report.json` lists what was kept and why the rest
+   was dropped.
+3. **Train**, on one 80 GB NVIDIA GPU (H100 or A100-80GB; copy the folder there):
+   ```bash
+   twelve finetune train myvoice/
+   ```
+   It installs OpenMOSS's own trainer at a pinned commit in an environment of its own, encodes the clips and trains
+   with the demo voice's recipe (LR 2e-5 constant, 3 epochs): about an hour for 3.5 hours of speech.
+   `--recipe long-form` uses the recipe our production voice ran on instead (stitched 30-90 s rows joined with room
+   tone, every row conditioned on the reference, LR 5e-6 cosine, 4 epochs); it has not been re-run end to end on a
+   public voice yet.
+4. **Check it, then use it:**
+   ```bash
+   twelve finetune check myvoice/model     # the same texts: fine-tune vs. the base model cloning the same clip
+   twelve say story.txt --model myvoice/model -v myvoice/model/reference.wav -o story.wav
+   ```
+   Pass the reference clip on long texts: without it a fine-tune can lose its voice on long takes. Everything else
+   still applies: every take checked, and redrawn when it fails.
+
+The full recipe, every variant that failed, and the measured limits (a fine-tune adds some hiss and takes on the
+pace of its recordings): [docs/FINETUNE.md](docs/FINETUNE.md).
 
 ## What to expect
 

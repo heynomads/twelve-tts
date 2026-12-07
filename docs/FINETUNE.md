@@ -1,5 +1,8 @@
 # Fine-tuning MOSS-TTS Local v1.5 for one voice
 
+**The short way:** `twelve finetune prepare`, `train`, `check` do all of this for one voice from your recordings
+(README, "A real clone"). This document is the recipe behind those commands, and everything we learned on the way.
+
 This is the recipe behind voice A, a single-speaker fine-tune (about 3 h of speech) that has served long-form
 sessions in production. It also covers every variant that failed and what each one taught. The trainer is the
 upstream one, unchanged. What Twelve adds is the data rules, the recipe, and the checks that tell you whether a run
