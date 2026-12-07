@@ -73,7 +73,7 @@ What we measured on 28 August 2026, on short lines of about 15 s (capability tes
 It loads VoiceGenerator as above, draws 8 candidates of a neutral 15-s passage in one batch, and checks each: length,
 words (speech recognition), fidelity (the 28 Aug measure: median 95 % spectral rolloff of the magnitude spectrum over
 all frames, at least 7 kHz; an 85 % power rolloff sits near 1 kHz for any speech and rejects everything), music or a
-tonal hum in the pauses, and likeness against 483 public speakers (≥ 0.60 dropped). Measured on one NVIDIA L4:
+tonal hum in the pauses, and likeness against 6,692 public speakers in 17 languages (≥ 0.60 dropped). Measured on one NVIDIA L4:
 six English and Chinese briefs x 6 draws gave 1-4 passing voices each (ferry captain 1, commentator 1, radio host 2,
 doctor 3, grandmother 3, Chinese teacher 4); pitch from 71 Hz to 366 Hz; about 10 s for six candidates. German and
 Spanish text through VoiceGenerator was 21-94 % intelligible, so `twelve design` refuses other languages and points

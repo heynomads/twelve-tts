@@ -35,7 +35,8 @@ NAMES = ["harbor", "cedar", "ember", "quill", "slate", "meadow", "linden", "sabl
          "cove", "dune", "fern", "glen", "hazel", "iris", "jade", "kestrel", "lark", "nova", "opal", "reed", "sage",
          "tide", "vale", "willow", "yarrow", "zephyr", "onyx", "cobalt", "coral", "maple", "rowan", "sorrel",
          "thistle", "umber", "wick", "aspen", "basil"]
-POOL_SPLITS = ["dev.clean", "test.clean", "dev.other", "test.other", "train.clean.100"]
+POOL_SPLITS = ["dev.clean", "test.clean", "dev.other", "test.other", "train.clean.100", "train.clean.360",
+               "train.other.500"]
 
 
 def log(lib, msg):
@@ -72,6 +73,79 @@ def median_f0(wav, sr):
 
 
 # ------------------------------------------------------------------------------------------------ pool
+def _drop(p):
+    """Delete a downloaded shard AND its Hugging Face cache blob (unlinking the snapshot symlink alone keeps the blob
+    and fills the disk on a large pool)."""
+    import os
+    real = os.path.realpath(p)
+    Path(p).unlink(missing_ok=True)
+    if os.path.exists(real):
+        os.remove(real)
+
+
+def _pool_from_parquet(pool, repo, files, prefix, spk_col="speaker_id", revision=None, max_clips=3, min_s=3.0):
+    """Up to max_clips clips (>= min_s s) per speaker from each parquet shard, concatenated as POOL/<prefix>_<spk>.wav.
+    A speaker already in the pool is skipped."""
+    import pyarrow.parquet as pq
+    import soundfile as sf
+    from huggingface_hub import hf_hub_download
+    for f in files:
+        try:
+            if f.startswith("http"):                  # a Hub API link (e.g. the parquet conversion): follow it
+                import urllib.request
+                p = str(pool.parent / "_download.parquet")
+                urllib.request.urlretrieve(f, p)
+            else:
+                p = hf_hub_download(repo, f, repo_type="dataset", revision=revision)
+        except Exception as e:
+            print(f"{f}: download failed ({str(e)[:120]})", flush=True)
+            continue
+        t = pq.read_table(p, columns=[spk_col, "audio"])
+        seen = {}
+        for spk, au in zip(t.column(spk_col).to_pylist(), t.column("audio").to_pylist()):
+            if spk is None or au is None or (pool / f"{prefix}_{spk}.wav").exists() or len(seen.get(spk, [])) >= max_clips:
+                continue
+            try:
+                w, sr = sf.read(io.BytesIO(au["bytes"]), dtype="float32")
+            except Exception:
+                continue
+            w = w.mean(axis=1) if w.ndim == 2 else w
+            if len(w) >= min_s * sr:
+                seen.setdefault(spk, []).append((w, sr))
+        for spk, parts in seen.items():
+            sr0 = parts[0][1]
+            sf.write(pool / f"{prefix}_{spk}.wav", np.concatenate([x[0] for x in parts if x[1] == sr0]), sr0)
+        del t
+        _drop(p)
+        print(f"{repo} {f}: +{len(seen)}; pool now {len(list(pool.glob('*.wav')))}", flush=True)
+
+
+def cmd_pool_mls_eng(a):
+    """Multilingual LibriSpeech English (parler-tts/mls_eng, CC BY 4.0; LibriVox readers): dev, test and the first
+    --mls-eng-shards train shards, as POOL/mlseng_<spk>.wav."""
+    from huggingface_hub import HfApi
+    pool = Path(a.pool); pool.mkdir(parents=True, exist_ok=True)
+    files = sorted(HfApi().list_repo_files("parler-tts/mls_eng", repo_type="dataset"))
+    sel = [f for f in files if f.startswith(("data/dev-", "data/test-"))]
+    sel += [f for f in files if f.startswith("data/train-")][a.mls_eng_start::a.mls_eng_stride][: a.mls_eng_shards]
+    _pool_from_parquet(pool, "parler-tts/mls_eng", sel, "mlseng")
+    print(f"POOL_MLS_ENG_DONE {len(list(pool.glob('*.wav')))} speakers", flush=True)
+
+
+def cmd_pool_vox(a):
+    """VoxPopuli (facebook/voxpopuli, CC0; European Parliament speakers, 16 languages), from the Hub's parquet
+    conversion, as POOL/vox_<lang>_<spk>.wav."""
+    import json as _json
+    import urllib.request
+    pool = Path(a.pool); pool.mkdir(parents=True, exist_ok=True)
+    idx = _json.load(urllib.request.urlopen("https://huggingface.co/api/datasets/facebook/voxpopuli/parquet"))
+    for lang in a.vox.split(","):
+        sp = idx.get(lang, {})
+        urls = sp.get("test", []) + sp.get("validation", []) + sp.get("train", [])[: a.vox_files]
+        _pool_from_parquet(pool, "facebook/voxpopuli", urls, f"vox_{lang}")
+    print(f"POOL_VOX_DONE {len(list(pool.glob('*.wav')))} speakers", flush=True)
+
+
 def cmd_pool(a):
     """2 clips per speaker from LibriTTS-R (CC BY 4.0) splits, concatenated to about 12 s, as POOL/<split>_<spk>.wav."""
     import pyarrow.parquet as pq
@@ -95,7 +169,7 @@ def cmd_pool(a):
                 sr0 = parts[0][1]
                 sf.write(pool / f"libritts_{spk}.wav", np.concatenate([x[0] for x in parts if x[1] == sr0]), sr0)
                 n += 1
-            Path(p).unlink(missing_ok=True)
+            _drop(p)
             print(f"{f}: pool now {len(list(pool.glob('*.wav')))} speakers", flush=True)
     print(f"POOL_DONE {len(list(pool.glob('*.wav')))} speakers", flush=True)
 
@@ -109,7 +183,9 @@ def cmd_pool_mls(a):
     pool = Path(a.pool); pool.mkdir(parents=True, exist_ok=True)
     files = HfApi().list_repo_files("facebook/multilingual_librispeech", repo_type="dataset")
     for lang in a.mls.split(","):
-        for f in sorted(x for x in files if x.startswith(f"{lang}/test-")):
+        shards = sorted(x for x in files if x.startswith((f"{lang}/test-", f"{lang}/dev-")))
+        shards += sorted(x for x in files if x.startswith(f"{lang}/train-"))[: a.mls_train_shards]
+        for f in shards:
             p = hf_hub_download("facebook/multilingual_librispeech", f, repo_type="dataset")
             t = pq.read_table(p, columns=["speaker_id", "audio"])
             seen = {}
@@ -120,9 +196,11 @@ def cmd_pool_mls(a):
                 if len(w) >= 3 * sr:
                     seen.setdefault(spk, []).append((w, sr))
             for spk, parts in seen.items():
+                if (pool / f"mls_{lang}_{spk}.wav").exists():
+                    continue
                 sr0 = parts[0][1]
                 sf.write(pool / f"mls_{lang}_{spk}.wav", np.concatenate([x[0] for x in parts if x[1] == sr0]), sr0)
-            Path(p).unlink(missing_ok=True)
+            _drop(p)
             print(f"{f}: {len(seen)} speakers; pool now {len(list(pool.glob('*.wav')))}", flush=True)
     print(f"POOL_MLS_DONE {len(list(pool.glob('*.wav')))} speakers", flush=True)
 
@@ -138,12 +216,13 @@ def cmd_export_pool(a):
     np.savez_compressed(out / "ecapa_public.npz", names=names, emb=emb.astype(np.float16))
     by = {}
     for n in names:
-        k = "libritts_r" if n.startswith("libritts_") else n.rsplit("_", 1)[0]
+        k = ("libritts_r" if n.startswith("libritts_") else "mls_english" if n.startswith("mlseng_")
+             else n.rsplit("_", 1)[0])
         by[k] = by.get(k, 0) + 1
     (out / "README.txt").write_text(
         "ECAPA-TDNN speaker embeddings (speechbrain/spkrec-ecapa-voxceleb) of public reference speakers, one per "
         "speaker, for Twelve's likeness screen. No audio. Sources (CC BY 4.0): LibriTTS-R (Zen et al. 2019 / Koizumi "
-        "et al. 2023) and Multilingual LibriSpeech (Pratap et al. 2020).\n" + json.dumps(by, indent=1) + "\n")
+        "et al. 2023), Multilingual LibriSpeech incl. English (Pratap et al. 2020) and VoxPopuli (CC0, Wang et al. 2021).\n" + json.dumps(by, indent=1) + "\n")
     print(f"EXPORT_POOL_DONE {len(names)} speakers {by}", flush=True)
 
 
@@ -407,8 +486,15 @@ def cmd_select(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["pool", "pool-mls", "export-pool", "invent", "rescreen", "regen", "select"])
+    ap.add_argument("cmd", choices=["pool", "pool-mls", "pool-mls-eng", "pool-vox", "export-pool", "invent",
+                                    "rescreen", "regen", "select"])
+    ap.add_argument("--mls-eng-shards", type=int, default=40)
+    ap.add_argument("--vox", default="en,de,fr,es,pl,it,ro,hu,cs,nl,fi,hr,sk,sl,et,lt")
+    ap.add_argument("--vox-files", type=int, default=2, help="VoxPopuli train files per language (about 3 GB each)")
+    ap.add_argument("--mls-eng-start", type=int, default=0)
+    ap.add_argument("--mls-eng-stride", type=int, default=1, help="take every Nth train shard (one reader spans many)")
     ap.add_argument("--mls", default="german,french,spanish,italian,portuguese,dutch,polish")
+    ap.add_argument("--mls-train-shards", type=int, default=0, help="pool-mls: also scan this many train shards")
     ap.add_argument("--ids-file", default="regen_ids.json")
     ap.add_argument("--rows", default="", help="select: comma-separated row files (default LIB/candidates.jsonl)")
     ap.add_argument("--pool", default="pool")
@@ -418,7 +504,8 @@ def main():
     ap.add_argument("--keep", type=int, default=20)
     ap.add_argument("--seed", type=int, default=20261126)
     a = ap.parse_args()
-    {"pool": cmd_pool, "pool-mls": cmd_pool_mls, "export-pool": cmd_export_pool, "invent": cmd_invent,
+    {"pool": cmd_pool, "pool-mls": cmd_pool_mls, "pool-mls-eng": cmd_pool_mls_eng, "pool-vox": cmd_pool_vox,
+     "export-pool": cmd_export_pool, "invent": cmd_invent,
      "rescreen": cmd_rescreen, "regen": cmd_regen, "select": cmd_select}[a.cmd](a)
 
 

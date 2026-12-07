@@ -67,8 +67,10 @@ prices; the SGLang-Omni figure is the stock model at full load. Quality is a sep
 | **Pick one** | 20 screened voices in the library (`twelve voices`) | English |
 
 Every new voice is checked before you get it: its words heard back in its own language, studio-band sound (draws
-that sound like a phone line are dropped), no music or tonal hum in the pauses, and likeness against 483 real public
-speakers in 8 languages (0.60 or closer is dropped; the same person usually scores above 0.70).
+that sound like a phone line are dropped), no music or tonal hum in the pauses, and likeness against 6,692 real
+people in 17 languages: audiobook narrators (LibriTTS-R, Multilingual LibriSpeech) and public speakers from the
+European Parliament (VoxPopuli), the voices a speech model most likely learned from (0.60 or closer is dropped; the
+same person usually scores above 0.70). They ship as voiceprints only, no audio.
 
 Measured on 7 Dec 2026 (one NVIDIA L4, a functional test; raw data in `docs/VOICE_CREATION.md`):
 - **Describe:** six briefs, six draws each; every English and Chinese brief gave 1 to 4 voices that passed, from a
@@ -105,6 +107,14 @@ Measured on 7 Dec 2026 (one NVIDIA L4, a functional test; raw data in `docs/VOIC
   `Result.passed` tells you if a take kept its best draw without passing.
 - **Pauses:** write `[pause]` or `[pause 2s]` in the text; Twelve inserts the silence and never sends the tag to the
   model (it would read it aloud).
+- **Style:** `--instruction "slow, warm and calm"` passes a style hint to the model, exactly as MOSS takes it. With a
+  library or cloned voice the clip decides the style and the hint only nudges it (7 Dec: one voice, one text, no
+  hint / whisper / excited / sad: 172-189 words a minute, median pitch 83-87 Hz). For a style you can hear, put it in
+  the voice's description: `twelve design "an excited sports commentator"` came out higher and faster (228-366 Hz),
+  and Twelve keeps it for the whole text.
+- **Audio:** MOSS-TTS v1.5's own 48 kHz stereo; Twelve only sets one constant loudness (-16 LUFS) and fades the
+  joins. Its output and the plain model's match within about 1.5 dB in every band from 8 to 24 kHz. A cloned voice
+  is as clean as its clip: the model copies the room and the noise too.
 
 ## Voices from scratch, screened
 
@@ -185,7 +195,8 @@ The screens matter:
   (29 % in Spanish). That script was lost; the number has not been reproduced (today's screens: 3 of 200 English
   draws).
 - Against a pool of about 32,500 reference clips, three invented voices matched real narrators at **0.72–0.76**,
-  the same-speaker range. The public 394-speaker pool behind the voice library is smaller and catches less.
+  the same-speaker range. The library was built against a 394-speaker pool; re-checked on 7 Dec 2026 against the
+  6,692-speaker pool that ships with Twelve, all 20 stay below 0.60, the closest at 0.58.
 - No discovery voice is provably original. The model licence covers the model, not the outputs.
 
 ### 2. A fine-tune recipe with data rules that hold up ([docs/FINETUNE.md](docs/FINETUNE.md))

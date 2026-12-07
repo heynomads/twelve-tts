@@ -13,7 +13,7 @@ for whole texts (one voice from the first word to the last). What we measured on
 - some draws sound like a cheap phone line: keep only draws whose 95 % spectral rolloff reaches 7 kHz;
 - personas beat piles of adjectives ("a retired ferry captain ..." over "deep, warm, slow, male").
 Checks on every candidate: length (no runaway, no early stop), words (speech recognition), studio-band fidelity,
-music bleed in the pauses (twelve.screen), and likeness to 483 public speakers (speechbrain ECAPA)
+music bleed in the pauses (twelve.screen), and likeness to 6,692 public speakers (speechbrain ECAPA)
 (ECAPA, the library's rule: 0.60 or closer is dropped). A description does not prove a voice belongs to no one.
 """
 import os
